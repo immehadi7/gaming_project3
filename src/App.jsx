@@ -13,6 +13,8 @@ import EmployeeDashboard from "./pages/EmployeeDashboard";
 import EmployeeLoginPage from "./pages/EmployeeLoginPage";
 import gamesData from "./data/gamesData";
 import ContactMessages from "./pages/admin/ContactMessages";
+import SuperAdminLoginPage from "./pages/admin/SuperAdminLoginPage";
+import SuperAdminPanel from "./pages/admin/SuperAdminPanel";
 import { logout, getUser } from "./utils/auth";
 import PlatformStats from "../src/components/home/PlatformStats";
 import PlayerReviews from "../src/components/home/PlayerReviews";
@@ -128,6 +130,15 @@ export default function App() {
       <Route path="/employee-login" element={<EmployeeLoginPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/payment-result" element={<PaymentResultPage />} />
+      <Route path="/admin/login" element={<SuperAdminLoginPage />} />
+      <Route
+        path="/admin/super"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <SuperAdminPanel />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/admin/contact-messages" element={<ContactMessages />} />
     </Routes>
   );
